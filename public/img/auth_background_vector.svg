@@ -1,0 +1,19 @@
+<svg width="1440" height="857" viewBox="0 0 1440 857" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_294_191)">
+<rect width="1440" height="857" fill="#001032"/>
+<line y1="428.5" x2="1440" y2="428.5" stroke="white"/>
+<line x1="0.292893" y1="1145.29" x2="1436.43" y2="-290.841" stroke="#F2FFB3" stroke-width="2"/>
+<line x1="-322" y1="428" x2="1761" y2="428" stroke="#F2FFB3" stroke-width="2"/>
+<line x1="-234.287" y1="823.307" x2="1672.06" y2="33.6724" stroke="#F2FFB3" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="-232.713" y1="33.3071" x2="1672.26" y2="822.373" stroke="#F2FFB3" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="1065.3" y1="1294.28" x2="373.758" y2="-437.77" stroke="#F2FFB3" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="351.311" y1="1285.7" x2="1087.06" y2="-428.035" stroke="#F2FFB3" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="60.7071" y1="-231.707" x2="1379.46" y2="1087.05" stroke="#F2FFB3" stroke-width="2"/>
+<line x1="720" y1="-504" x2="720" y2="1361" stroke="#F2FFB3" stroke-width="2"/>
+</g>
+<defs>
+<clipPath id="clip0_294_191">
+<rect width="1440" height="857" fill="white"/>
+</clipPath>
+</defs>
+</svg>

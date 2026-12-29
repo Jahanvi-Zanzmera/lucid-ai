@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "tw-animate-css";
+
+/* CoFo Sans Mono Variable Font: place the file at public/fonts/CoFoSansMonoVF.woff2 */
+@font-face {
+  font-family: "cofo-sans-mono-variable", sans-serif;
+  font-variation-settings: 'wght' 400;
+  src: url("https://fonts.adobe.com/fonts/cofo-sans-mono-variable?as_campaign=acuibari&as_camptype=&as_channel=affiliate&as_source=partnerize&clickref=1110ltDVDJV&mv2=pz&mv=affiliate&vf-instance=Regular&vf-font-size=100&vf-font=CoFoSansMonoVF-Regular") format("woff2-variations"),
+    url("https://fonts.adobe.com/fonts/cofo-sans-mono-variable?as_campaign=acuibari&as_camptype=&as_channel=affiliate&as_source=partnerize&clickref=1110ltDVDJV&mv2=pz&mv=affiliate&vf-instance=Regular&vf-font-size=100&vf-font=CoFoSansMonoVF-Regular") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Font variables */
+  --font-montserrat: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-subheader: "cofo-sans-mono-variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-sans: var(--font-montserrat);
+  --font-mono: var(--font-subheader);
+
+  /* Custom brand colors */
+  --color-night-sky: #001032;
+  --color-tangerine: #FC4015;
+  --color-paper: #FFFBF8;
+  --color-keylime: #F2FFB3;
+  --color-aqua-marine: #C6F7F7;
+  --color-lavender: #D3DAFF;
+  --color-grey: #B6B4B3;
+  --color-mercury: #EBE7E4;
+  --color-placeholder: #909090;
+  --color-overlay-dark: rgba(0, 16, 50, 0.74);
+
+  /* Base theme colors (light mode) - HSL format for Tailwind v3 */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+  --primary: 0 0% 9%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 0% 96.1%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --accent: 0 0% 96.1%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --ring: 0 0% 3.9%;
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+  --sidebar: 0 0% 98%;
+  --sidebar-foreground: 0 0% 3.9%;
+  --sidebar-primary: 0 0% 9%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 0 0% 96.1%;
+  --sidebar-accent-foreground: 0 0% 9%;
+  --sidebar-border: 0 0% 89.8%;
+  --sidebar-ring: 0 0% 3.9%;
+}
+
+.dark {
+  --background: 0 0% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 0 0% 9%;
+  --secondary: 0 0% 14.9%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 14.9%;
+  --muted-foreground: 0 0% 63.9%;
+  --accent: 0 0% 14.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 14.9%;
+  --input: 0 0% 14.9%;
+  --ring: 0 0% 83.1%;
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+  --sidebar: 0 0% 3.9%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 0 0% 98%;
+  --sidebar-primary-foreground: 0 0% 9%;
+  --sidebar-accent: 0 0% 14.9%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-border: 0 0% 14.9%;
+  --sidebar-ring: 0 0% 83.1%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+}
+
+/* Utility: Subheader font mapping */
+.font-subheader {
+  font-family: var(--font-subheader);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Sonner toast styling to match brand and add bottom progress bar */
+.lucid-toast {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: var(--color-paper) !important;
+  color: var(--color-night-sky) !important;
+  border: 2px solid var(--color-night-sky) !important;
+  box-shadow: 0 10px 28px rgba(0, 16, 50, 0.28);
+}
+
+.lucid-toast[data-type="success"],
+.lucid-toast[data-type="info"],
+.lucid-toast[data-type="warning"] {
+  background: var(--color-paper) !important;
+  color: var(--color-night-sky) !important;
+}
+
+.lucid-toast[data-type="error"],
+.lucid-toast[data-type="warning"] {
+  background: var(--color-paper) !important;
+  color: var(--color-tangerine) !important;
+}
+
+.lucid-toast-title {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.lucid-toast-description {
+  opacity: 0.9;
+}
+
+/* ensure icons follow brand color */
+.lucid-toast[data-type="success"] svg,
+.lucid-toast[data-type="info"] svg,
+.lucid-toast[data-type="warning"] svg {
+  color: var(--color-night-sky) !important;
+}
+
+
+.lucid-toast[data-type="error"] svg,
+.lucid-toast[data-type="warning"] svg {
+  color: var(--color-tangerine) !important;
+}
+
+/* Use Sonner's built-in loader element and pin it to the bottom */
+.lucid-toast-loader {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 3px !important;
+  background: var(--color-tangerine) !important;
+  transform-origin: left !important;
+}
+
+/* Avoid visual jump on hover */
+.lucid-toast:hover .lucid-toast-loader {
+  height: 3px !important;
+}
+
+
+
+
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 100vh;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-night-sky);
+  border-radius: 100vh;
+}
+
+
+::-webkit-scrollbar:horizontal {
+  display: none;
+}
+
+
+::selection {
+  background: var(--color-tangerine);
+  /* Background color of the selected text */
+  color: var(--color-paper);
+  /* Text color of the selected text */
+}
+
+/* For Firefox compatibility */
+::-moz-selection {
+  background: var(--color-tangerine);
+  color: var(--color-paper);
+}

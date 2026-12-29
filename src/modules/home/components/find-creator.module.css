@@ -1,0 +1,8 @@
+/* Keep CSS minimal; Tailwind handles layout. Only hide scrollbar here. */
+.noScrollbar {
+    scrollbar-width: none;
+}
+
+.noScrollbar::-webkit-scrollbar {
+    display: none;
+}

@@ -1,0 +1,1 @@
+export { default as ProtectedRoute, withAuth } from './protected-routes';

@@ -1,0 +1,403 @@
+/* Main Container */
+.container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+}
+
+/* Heading Container */
+.headingContainer {
+    position: absolute;
+    left: 15%;
+    top: 50%;
+    /* keep "HOW IT WORKS" a consistent distance BELOW the center dashed line */
+    transform: translateY(calc(-15% + var(--howitworks-heading-below-line, 60px)));
+}
+
+/* Heading Title */
+.headingTitle {
+    color: var(--color-keylime);
+    font-family: var(--font-montserrat);
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+/* HITBOXES */
+.hitboxSearch {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    height: 100%;
+    z-index: 10;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.hitboxLicense {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 50%;
+    z-index: 10;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.hitboxAssignment {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 50%;
+    z-index: 10;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+
+/* LABELS */
+.searchLabel {
+    position: absolute;
+    left: 17%;
+    top: 50%;
+    /* raise label above the dashed line by a fixed, consistent amount */
+    transform: translateY(calc(-50% - var(--howitworks-label-above-line, 60px)));
+    transition: all 0.3s ease;
+}
+
+.licenseLabel {
+    position: absolute;
+    left: 30%;
+    top: 50%;
+    /* raise label above the dashed line by a fixed, consistent amount */
+    transform: translateY(calc(-50% - var(--howitworks-label-above-line, 60px)));
+    text-align: right;
+    transition: all 0.3s ease;
+}
+
+.assignmentLabel {
+    position: absolute;
+    left: 52%;
+    top: 50%;
+    /* keep "ASSIGNMENT WORK°" a consistent distance BELOW the center dashed line */
+    transform: translateY(calc(-50% + var(--howitworks-assignment-label-below-line, 60px)));
+    text-align: right;
+    transition: all 0.3s ease;
+}
+
+
+/* CONTENT PANELS */
+/* Search Content */
+.searchContent {
+    position: absolute;
+    left: 0;
+    top: auto;
+    bottom: calc(50% + 140px);
+    width: 100%;
+    max-width: 90%;
+    padding: 0.5rem;
+    transition: opacity 0.3s ease;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    height: auto;
+    min-height: 0;
+}
+
+/* License Content */
+.licenseContent {
+    position: absolute;
+    right: 0;
+    top: auto;
+    bottom: calc(50% + 140px);
+    width: 100%;
+    max-width: 90%;
+    padding: 0.5rem;
+    transition: opacity 0.3s ease;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    height: auto;
+    min-height: 0;
+}
+
+/* Assignment Content */
+.assignmentContent {
+    position: absolute;
+    right: 0;
+    top: calc(50% + 90px);
+    width: 100%;
+    max-width: 90%;
+    padding: 0.5rem;
+    transition: opacity 0.3s ease;
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    height: auto;
+    min-height: 0;
+}
+
+/* ACTIVE STATE UTILITY */
+.isActive {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 20;
+}
+
+.labelActive {
+    z-index: 30;
+}
+
+/* =========================================================================
+   MEDIA QUERIES
+   xxs: 320px, xs: 375px, s-xs: 425px, sm: 640px, md: 768px, 
+   lg: 1024px, xl: 1280px, 2xl: 1536px, 3xl: 1920px, 4xl: 2560px
+   ========================================================================= */
+
+/* xxs: 320px */
+@media (min-width: 320px) {
+    .headingContainer {
+        left: 8%;
+        top: 50%;
+    }
+}
+
+/* xs: 375px */
+@media (min-width: 375px) {
+    .headingContainer {
+        left: 15%;
+        top: 50%;
+    }
+}
+
+/* s-xs: 425px */
+@media (min-width: 425px) {
+    /* No specific overrides from current logic */
+}
+
+/* xs: 375px to sm: 640px */
+@media (min-width: 375px) and (max-width: 639px) {
+    .assignmentContent {
+        top: calc(50% + var(--howitworks-assignment-panel-below-line, 80px));
+        max-width: 85%;
+    }
+}
+
+/* sm: 640px */
+@media (min-width: 640px) {
+    .headingContainer {
+        left: 20%;
+        top: 50%;
+    }
+
+    .headingTitle {
+        font-size: 2.25rem;
+    }
+
+    /* Search Label */
+    .searchLabel {
+        left: 21%;
+        top: 50%;
+    }
+
+    /* License Label */
+    .licenseLabel {
+        left: 53%;
+        top: 50%;
+    }
+
+    /* Assignment Label */
+    .assignmentLabel {
+        left: 53%;
+        top: 50%;
+    }
+
+    /* Search Content */
+    .searchContent {
+        left: 0;
+        width: 42%;
+        max-width: none;
+    }
+
+    /* License Content */
+    .licenseContent {
+        right: 0;
+        width: 42%;
+        max-width: none;
+    }
+
+    /* Assignment Content */
+    .assignmentContent {
+        top: calc(50% + var(--howitworks-assignment-panel-below-line, 90px));
+        width: 36%;
+        max-width: none;
+    }
+}
+
+/* md: 768px */
+@media (min-width: 768px) {
+    .headingContainer {
+        left: 18%;
+        top: 50%;
+    }
+
+    .headingTitle {
+        font-size: 3rem;
+    }
+
+    /* Search Label */
+    .searchLabel {
+        left: 24%;
+        top: 50%;
+        cursor: pointer;
+    }
+
+    /* License Label */
+    .licenseLabel {
+        left: 54%;
+        top: 50%;
+        cursor: pointer;
+    }
+
+    /* Assignment Label */
+    .assignmentLabel {
+        left: 54%;
+        top: 50%;
+        cursor: pointer;
+    }
+
+    /* Search Content */
+    .searchContent {
+        top: auto;
+        padding: 0.5rem;
+        width: 44%;
+        pointer-events: none;
+        /* Desktop specific pointer event handling */
+    }
+
+    /* License Content */
+    .licenseContent {
+        top: auto;
+        padding: 0.5rem;
+        width: 44%;
+        pointer-events: none;
+    }
+
+    /* Assignment Content */
+    .assignmentContent {
+        top: calc(50% + var(--howitworks-assignment-panel-below-line, 90px));
+        width: 38%;
+        pointer-events: none;
+    }
+
+    /* When active on desktop, re-enable pointer events */
+    .isActive {
+        pointer-events: auto;
+    }
+}
+
+/* lg: 1024px */
+@media (min-width: 1024px) {
+    .headingContainer {
+        left: 22%;
+        top: 50%;
+    }
+
+    .headingTitle {
+        font-size: 3.75rem;
+    }
+
+    /* Search Label */
+    .searchLabel {
+        left: 27%;
+        top: 50%;
+    }
+
+    /* License Label */
+    .licenseLabel {
+        left: 55%;
+        top: 50%;
+    }
+
+    /* Assignment Label */
+    .assignmentLabel {
+        left: 55%;
+        top: 50%;
+    }
+
+    /* Search Content */
+    .searchContent {
+        top: auto;
+        padding: 0.75rem;
+        width: 45%;
+    }
+
+    /* License Content */
+    .licenseContent {
+        top: auto;
+        padding: 0.75rem;
+        width: 45%;
+    }
+
+    /* Assignment Content */
+    .assignmentContent {
+        top: calc(50% + var(--howitworks-assignment-panel-below-line, 90px));
+        width: 40%;
+    }
+}
+
+/* xl: 1280px */
+@media (min-width: 1280px) {
+    .headingContainer {
+        top: 50%;
+    }
+
+    .headingTitle {
+        font-size: 4.5rem;
+    }
+
+    /* Search Content */
+    .searchContent {
+        top: auto;
+        padding: 1rem;
+    }
+
+    /* License Content */
+    .licenseContent {
+        top: auto;
+        padding: 1rem;
+    }
+}
+
+/* 2xl: 1536px */
+@media (min-width: 1536px) {
+    .headingContainer {
+        top: 50%;
+    }
+
+    /* Search Content */
+    .searchContent {
+        top: auto;
+        padding: 1.25rem;
+    }
+
+    /* License Content */
+    .licenseContent {
+        top: auto;
+        padding: 1.25rem;
+    }
+}
+
+/* 3xl: 1920px */
+@media (min-width: 1920px) {
+    /* Scaling logic continues */
+}
+
+/* 4xl: 2560px */
+@media (min-width: 2560px) {
+    /* Scaling logic continues */
+}

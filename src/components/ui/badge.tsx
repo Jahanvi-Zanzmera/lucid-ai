@@ -1,0 +1,33 @@
+import React from "react";
+import { cn } from "@/lib/utils";
+
+interface BadgeProps {
+    children: React.ReactNode;
+    variant?: "default" | "secondary" | "destructive" | "outline";
+    className?: string;
+}
+
+export function Badge({ children, variant = "default", className }: BadgeProps) {
+    const variants = {
+        default: "bg-night-sky text-paper",
+        secondary: "bg-paper text-night-sky",
+        destructive: "bg-tangerine text-paper",
+        outline: "border border-night-sky bg-paper text-night-sky",
+    } as const;
+
+    return (
+        <span
+            className={cn(
+                "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+                variants[variant],
+                className
+            )}
+        >
+            {children}
+        </span>
+    );
+}
+
+export default Badge;
+
+
